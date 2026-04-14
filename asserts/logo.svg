@@ -1,0 +1,58 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="coreGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(256 256) rotate(90) scale(112)">
+      <stop offset="0" stop-color="#FF4D4D" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#FF4D4D" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sealStroke" x1="118" y1="118" x2="394" y2="394" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5B5B5B"/>
+      <stop offset="1" stop-color="#2B2B2B"/>
+    </linearGradient>
+    <filter id="softBlur" x="31" y="31" width="450" height="450" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <filter id="redGlow" x="164" y="116" width="184" height="204" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="0" stdDeviation="8" flood-color="#D91F26" flood-opacity="0.65"/>
+    </filter>
+  </defs>
+
+  <g opacity="0.95">
+    <g filter="url(#softBlur)" opacity="0.9">
+      <path
+        d="M256 72C330 72 395 111 433 173"
+        stroke="#171717"
+        stroke-width="22"
+        stroke-linecap="round"
+      />
+      <path
+        d="M256 440C183 440 117 401 79 339"
+        stroke="#1B1B1B"
+        stroke-width="28"
+        stroke-linecap="round"
+        opacity="0.72"
+      />
+    </g>
+
+    <circle cx="129" cy="114" r="5" fill="#1C1C1C"/>
+    <circle cx="394" cy="183" r="8" fill="#202020"/>
+    <circle cx="173" cy="408" r="4" fill="#1C1C1C"/>
+  </g>
+
+  <circle cx="256" cy="256" r="176" stroke="url(#sealStroke)" stroke-width="3" stroke-dasharray="14 22" opacity="0.58"/>
+  <path d="M148 148L364 364" stroke="#3A3A3A" stroke-width="3" stroke-linecap="round" opacity="0.34"/>
+  <path d="M364 148L148 364" stroke="#3A3A3A" stroke-width="3" stroke-linecap="round" opacity="0.34"/>
+
+  <circle cx="256" cy="256" r="112" fill="url(#coreGlow)"/>
+
+  <g filter="url(#redGlow)">
+    <rect x="225" y="178" width="62" height="126" rx="4" fill="#2C0608" fill-opacity="0.78" stroke="#9F151A" stroke-width="1.5"/>
+    <path
+      d="M236 198H276M256 198V276M236 224C243 230 249 238 256 245C263 238 269 230 276 224M242 286C246 294 251 301 256 308C261 301 266 294 270 286"
+      stroke="#FF4A4A"
+      stroke-width="6"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <circle cx="256" cy="256" r="54" stroke="#FF5E5E" stroke-width="1.5" stroke-dasharray="4 8" opacity="0.9"/>
+  </g>
+</svg>

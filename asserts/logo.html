@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>拘灵遣将 - 水墨版 Logo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@900&display=swap');
+
+        body {
+            background-color: #0c0c0c;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Noto Serif SC', serif;
+        }
+
+        .canvas-container {
+            position: relative;
+            width: 500px;
+            height: 500px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* 水墨涡流旋转 */
+        .ink-swirl {
+            animation: swirl-rotate 20s infinite linear;
+            transform-origin: center;
+        }
+
+        @keyframes swirl-rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* 核心符文呼吸 */
+        .core-rune {
+            animation: rune-pulse 3s infinite ease-in-out;
+            filter: drop-shadow(0 0 10px #ff0000);
+        }
+
+        @keyframes rune-pulse {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.05); opacity: 1; }
+        }
+
+        /* 锁链震动 */
+        .chains {
+            animation: chain-shake 4s infinite ease-in-out;
+        }
+
+        @keyframes chain-shake {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="canvas-container">
+    <svg width="400" height="400" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+        <!-- 渐变与滤镜 -->
+        <defs>
+            <radialGradient id="inkGradient" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" style="stop-color:#333;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#000;stop-opacity:0.8" />
+            </radialGradient>
+            <filter id="blurFilter">
+                <feGaussianBlur in="SourceGraphic" stdDeviation="2" />
+            </filter>
+        </defs>
+
+        <!-- 1. 背景水墨涡流 (墨色) -->
+        <g class="ink-swirl">
+            <!-- 模拟毛笔刷出的圆弧 -->
+            <path d="M200 40 A 160 160 0 0 1 360 200" stroke="#1a1a1a" stroke-width="15" stroke-linecap="round" fill="none" filter="url(#blurFilter)" />
+            <path d="M200 360 A 160 160 0 0 1 40 200" stroke="#1a1a1a" stroke-width="20" stroke-linecap="round" fill="none" opacity="0.6" />
+            <!-- 随机散落的墨点 -->
+            <circle cx="100" cy="80" r="3" fill="#1a1a1a" />
+            <circle cx="320" cy="150" r="5" fill="#1a1a1a" />
+            <circle cx="150" cy="330" r="2" fill="#1a1a1a" />
+        </g>
+
+        <!-- 2. 禁锢锁链 (金属灰) -->
+        <g class="chains" stroke="#444" stroke-width="2" fill="none">
+            <circle cx="200" cy="200" r="140" stroke-dasharray="10 20" opacity="0.5" />
+            <!-- 交叉的锁链 -->
+            <path d="M100 100 L300 300" opacity="0.3" />
+            <path d="M300 100 L100 300" opacity="0.3" />
+        </g>
+
+        <!-- 3. 核心：朱砂符令 -->
+        <g class="core-rune">
+            <!-- 符纸/印章轮廓 -->
+            <rect x="175" y="140" width="50" height="100" fill="#400" stroke="#f00" stroke-width="1" opacity="0.5" />
+            <!-- 核心符文 -->
+            <path d="M185 160 H215 M200 160 V220 M185 180 Q200 200 215 180 M190 230 Q200 250 210 230"
+                  stroke="#ff3333" stroke-width="4" stroke-linecap="round" fill="none" />
+            <!-- 灵气汇聚感 -->
+            <circle cx="200" cy="200" r="40" stroke="#ff3333" stroke-width="0.5" stroke-dasharray="2 4">
+                <animate attributeName="r" values="40;60;40" dur="2s" repeatCount="indefinite" />
+                <animate attributeName="opacity" values="0.8;0;0.8" dur="2s" repeatCount="indefinite" />
+            </circle>
+        </g>
+
+        <!-- 4. 文字：硬朗的书法感 -->
+        <text x="200" y="320" text-anchor="middle" font-family="'Noto Serif SC', serif" font-weight="900" font-size="42" fill="#e2e8f0" style="letter-spacing: 0.2em;">
+            拘灵遣将
+        </text>
+        <!-- 英文辅助 -->
+        <text x="200" y="345" text-anchor="middle" font-size="10" fill="#666" font-family="Arial" style="letter-spacing: 0.5em;">
+            SPIRITUAL SUBJUGATION
+        </text>
+    </svg>
+
+    <!-- 底部意境文字 -->
+    <div class="mt-6 text-red-900 font-bold text-lg tracking-widest opacity-80">
+        幽 冥 听 令 · 诸 邪 避 退
+    </div>
+</div>
+
+</body>
+</html>

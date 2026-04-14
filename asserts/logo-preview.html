@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SoulCommander Logo Preview</title>
+    <style>
+        :root {
+            color-scheme: dark;
+            --bg: #0b0b0d;
+            --panel: rgba(255, 255, 255, 0.06);
+            --border: rgba(255, 255, 255, 0.12);
+            --text: #f3f4f6;
+            --muted: #9ca3af;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 32px;
+            background:
+                radial-gradient(circle at top, rgba(175, 29, 33, 0.28), transparent 28%),
+                radial-gradient(circle at bottom, rgba(255, 255, 255, 0.06), transparent 20%),
+                var(--bg);
+            color: var(--text);
+            font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+        }
+
+        .wrap {
+            width: min(960px, 100%);
+            display: grid;
+            gap: 20px;
+        }
+
+        .panel {
+            border: 1px solid var(--border);
+            background: var(--panel);
+            border-radius: 24px;
+            backdrop-filter: blur(18px);
+            padding: 24px;
+        }
+
+        .hero {
+            display: grid;
+            gap: 12px;
+            justify-items: center;
+            text-align: center;
+        }
+
+        .hero img {
+            width: min(360px, 70vw);
+            height: auto;
+            display: block;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: clamp(28px, 4vw, 42px);
+            letter-spacing: 0.08em;
+        }
+
+        p {
+            margin: 0;
+            color: var(--muted);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+        }
+
+        .sample {
+            border-radius: 18px;
+            padding: 20px;
+            min-height: 220px;
+            display: grid;
+            place-items: center;
+            border: 1px solid var(--border);
+        }
+
+        .sample.dark {
+            background: #050505;
+        }
+
+        .sample.light {
+            background: #f4f4f5;
+        }
+
+        .sample.small img {
+            width: 120px;
+        }
+
+        .sample.large img {
+            width: 220px;
+        }
+
+        .caption {
+            margin-top: 10px;
+            font-size: 14px;
+            color: var(--muted);
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <main class="wrap">
+        <section class="panel hero">
+            <img src="./logo.svg" alt="SoulCommander logo">
+            <h1>SOULCOMMANDER</h1>
+            <p>核心图标 SVG 预览。当前版本保留了墨环、封印链和中心符印三层识别元素。</p>
+        </section>
+
+        <section class="grid">
+            <div class="panel">
+                <div class="sample dark large">
+                    <img src="./logo.svg" alt="Logo on dark background">
+                </div>
+                <div class="caption">深色背景</div>
+            </div>
+
+            <div class="panel">
+                <div class="sample light large">
+                    <img src="./logo.svg" alt="Logo on light background">
+                </div>
+                <div class="caption">浅色背景</div>
+            </div>
+
+            <div class="panel">
+                <div class="sample dark small">
+                    <img src="./logo.svg" alt="Small logo">
+                </div>
+                <div class="caption">小尺寸可读性</div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
